@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - SMKS PGRI 2 GENENG</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center glow-box">
+                        <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-wider text-white">SMKS PGRI 2</span>
+                        <span class="block text-xs text-blue-400 font-medium">ADMIN PANEL</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="handleLogout()" class="px-4 py-2 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard Content -->
+    <section class="min-h-screen flex items-center justify-center relative pt-24 pb-12 px-4">
+        <div class="max-w-2xl w-full glass-card rounded-3xl p-8 border border-cyan-400/40 shadow-2xl space-y-6">
+            <div class="flex items-center space-x-4 pb-6 border-b border-blue-900/40">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-400 text-2xl flex items-center justify-center glow-box">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Dashboard Administrator</h2>
+                    <p class="text-xs text-cyan-400 font-medium">Sesi Aktif - Kontrol Penuh Website</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-blue-950/40 border border-blue-500/20 space-y-3">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-pen-to-square mr-2 text-cyan-400"></i> Edit Website Utama</h3>
+                    <p class="text-xs text-slate-400">Aktifkan mode edit langsung pada halaman Beranda atau Jurusan.</p>
+                    <button onclick="toggleGlobalEditing()" id="edit-status-btn" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs transition-all shadow-lg shadow-cyan-500/20">
+                        Aktifkan Mode Edit Teks
+                    </button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-blue-950/40 border border-blue-500/20 space-y-3">
+                    <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-globe mr-2 text-blue-400"></i> Pintasan Navigasi</h3>
+                    <p class="text-xs text-slate-400">Periksa hasil perubahan langsung di halaman publik website.</p>
+                    <div class="flex gap-2">
+                        <a href="index.html" class="flex-1 py-2 text-center rounded-xl bg-blue-600/30 text-blue-300 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-all">Beranda</a>
+                        <a href="jurusan.html" class="flex-1 py-2 text-center rounded-xl bg-blue-600/30 text-blue-300 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-all">Jurusan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+    <script>
+        // Cek Keamanan: Pastikan user sudah login, jika belum kembalikan ke login.html
+        window.onload = function() {
+            if (localStorage.getItem('isAdminLoggedIn') !== 'true') {
+                alert('Akses ditolak! Silakan login terlebih dahulu.');
+                window.location.href = 'login.html';
+            } else {
+                updateEditButtonState();
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('isAdminLoggedIn');
+            localStorage.removeItem('globalEditMode');
+            alert('Berhasil keluar sesi admin.');
+            window.location.href = 'login.html';
+        }
+
+        function toggleGlobalEditing() {
+            const currentMode = localStorage.getItem('globalEditMode') === 'true';
+            const newMode = !currentMode;
+            localStorage.setItem('globalEditMode', newMode ? 'true' : 'false');
+            
+            if (newMode) {
+                alert('Mode Edit Global AKTIF! Anda sekarang dapat mengubah teks langsung saat membuka halaman Beranda atau Jurusan.');
+            } else {
+                alert('Mode Edit Global DINONAKTIFKAN.');
+            }
+            updateEditButtonState();
+        }
+
+        function updateEditButtonState() {
+            const isEditing = localStorage.getItem('globalEditMode') === 'true';
+            const btn = document.getElementById('edit-status-btn');
+            if (btn) {
+                if (isEditing) {
+                    btn.innerText = 'Matikan Mode Edit Teks';
+                    btn.className = 'w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs transition-all shadow-lg shadow-red-500/20';
+                } else {
+                    btn.innerText = 'Aktifkan Mode Edit Teks';
+                    btn.className = 'w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs transition-all shadow-lg shadow-cyan-500/20';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Storing - SMKS PGRI 2 GENENG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+    <div id="canvas-container"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center glow-box"><i class="fa-solid fa-graduation-cap text-white text-xl"></i></div>
+                    <div><span class="text-xl font-bold tracking-wider text-white">SMKS PGRI 2</span><span class="block text-xs text-blue-400 font-medium">GENENG</span></div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="index.html" class="text-sm font-medium hover:text-blue-400 transition-colors">Beranda</a>
+                    <a href="jurusan.html" class="text-sm font-medium hover:text-blue-400 transition-colors">Jurusan</a>
+                    <a href="shop.html" class="text-sm font-medium hover:text-blue-400 transition-colors">Shop</a>
+                    <a href="jadwal.html" class="text-sm font-medium text-blue-400">Jadwal Storing</a>
+                </div>
+                <div class="lg:hidden flex items-center"><button id="menu-btn" class="text-white focus:outline-none"><i class="fa-solid fa-bars text-2xl"></i></button></div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden glass-card px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block py-2 text-sm font-medium hover:text-blue-400">Beranda</a>
+            <a href="jurusan.html" class="block py-2 text-sm font-medium hover:text-blue-400">Jurusan</a>
+            <a href="shop.html" class="block py-2 text-sm font-medium hover:text-blue-400">Shop</a>
+            <a href="jadwal.html" class="block py-2 text-sm font-medium text-blue-400">Jadwal Storing</a>
+        </div>
+    </nav>
+
+    <!-- Jadwal Storing Content -->
+    <section class="py-32 px-4 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Jadwal Storing & Kegiatan</h2>
+                <p class="text-slate-400">Informasi waktu kegiatan belajar mengajar dan jadwal sekolah.</p>
+            </div>
+            <div class="space-y-6">
+                <div class="glass-card rounded-2xl p-6 border border-blue-500/20 flex justify-between items-center">
+                    <div>
+                        <div class="text-blue-400 font-semibold mb-1"><i class="fa-solid fa-clock mr-2"></i> Senin - Kamis</div>
+                        <h3 class="text-xl font-bold text-white">Jam Pembelajaran Reguler</h3>
+                    </div>
+                    <span class="px-4 py-2 bg-blue-600/20 text-blue-300 rounded-xl text-sm font-semibold">07.00 - 15.15 WIB</span>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border border-blue-500/20 flex justify-between items-center">
+                    <div>
+                        <div class="text-cyan-400 font-semibold mb-1"><i class="fa-solid fa-clock mr-2"></i> Jumat</div>
+                        <h3 class="text-xl font-bold text-white">Jumat Bersih & Religi</h3>
+                    </div>
+                    <span class="px-4 py-2 bg-cyan-600/20 text-cyan-300 rounded-xl text-sm font-semibold">07.00 - 11.30 WIB</span>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border border-blue-500/20 flex justify-between items-center">
+                    <div>
+                        <div class="text-indigo-400 font-semibold mb-1"><i class="fa-solid fa-calendar-days mr-2"></i> Sabtu</div>
+                        <h3 class="text-xl font-bold text-white">Ekstrakurikuler</h3>
+                    </div>
+                    <span class="px-4 py-2 bg-indigo-600/20 text-indigo-300 rounded-xl text-sm font-semibold">07.30 - 14.00 WIB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

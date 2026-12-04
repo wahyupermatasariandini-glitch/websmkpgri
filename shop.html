@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - SMKS PGRI 2 GENENG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #050914;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas Animasi Background di Belakang */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at top center, #0c1838 0%, #050914 75%);
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(8, 15, 35, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #162244;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background-color: #2563eb;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: #38bdf8;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #38bdf8;
+        }
+
+        /* Konten Utama */
+        .container {
+            padding: 50px 8%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 45px;
+            font-size: 15px;
+        }
+
+        /* Grid Produk */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(11, 19, 43, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid #1e2d5a;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 12px;
+            background-color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .badge-grida {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .price {
+            color: #00d2ff;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .btn-detail {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-detail:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Pop-up Modal Detail & Pemesanan */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(2, 6, 18, 0.85);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background-color: #0b132b;
+            border: 1px solid #38bdf8;
+            border-radius: 18px;
+            max-width: 500px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            animation: zoomIn 0.25s ease;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: #1e293b;
+            color: white;
+            border: none;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .btn-close:hover {
+            background: #ef4444;
+        }
+
+        .modal-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            background-color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .modal-box h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .modal-box .price {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        /* Form Pemesanan Langsung */
+        .order-section {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1e2d5a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 16px;
+        }
+
+        .order-section h4 {
+            font-size: 14px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #1e2d5a;
+            background-color: #060b19;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-wa {
+            flex: 1;
+            padding: 12px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn-wa:hover {
+            background-color: #15803d;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-shopee {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background-color: #ee4d2d;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13.5px;
+            transition: 0.3s;
+        }
+
+        .btn-shopee:hover {
+            background-color: #d73211;
+            box-shadow: 0 4px 15px rgba(238, 77, 45, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ELEMEN ANIMASI BACKGROUND BERGERAK -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <h1>SMKS PGRI 2</h1>
+                <span>GENENG</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="jurusan.html">Jurusan</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="jadwal.html">Jadwal Storing</a>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <h2 class="page-title">Katalog Produk GRIDA TEKNIK</h2>
+        <p class="subtitle">Klik produk untuk melihat detail, memesan langsung via WhatsApp, atau membeli di Shopee.</p>
+
+        <div class="product-grid">
+
+            <!-- PRODUK 1: Pin Bucket PC200 -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztq-mfdau0ebym8c94@resize_w450_nl.webp" alt="Troli KUP 200KG/Troli Barang/Troli Perkantoran/Troli ATK Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>Troli KUP 200KG/Troli Barang/Troli Perkantoran/Troli ATK</h3>
+                    <div class="price">Rp400.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'Troli KUP 200KG/Troli Barang/Troli Perkantoran/Troli ATK',
+                    400.000,
+                    'Rp400.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-81ztq-mfdau0ebym8c94@resize_w450_nl.webp',
+                    'Troli barang digunakan sebagai alat bantu untuk mengangkut dan memindahkan barang agar pekerjaan menjadi lebih mudah, cepat, dan efisien.',
+                    'https://shopee.co.id/Troli-KUP-200KG-Troli-Barang-Troli-Perkantoran-Troli-ATK-i.299495486.42722727209?extraParams=%7B%22display_model_id%22%3A286846006906%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztq-mfdau0ebym8c94'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+            <!-- PRODUK 2: Kompor Biomassa -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-822wh-mnxhrbv0c83ld8@resize_w450_nl.webp" alt="Kompor Biomassa Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>Kompor Biomassa Ramah Lingkungan (Diameter 20-28cm)</h3>
+                    <div class="price">Rp15.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'Kompor Biomassa Ramah Lingkungan (Diameter 20-28cm)',
+                    250000,
+                    'Rp15.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-822wh-mnxhrbv0c83ld8@resize_w450_nl.webp',
+                    'Briket arang berfungsi sebagai bahan bakar alternatif yang ekonomis, bermanfaat, dan dapat dibuat dari limbah organik.',
+                    'https://shopee.co.id/BRIKET-ARANG-SEKAM-PADI-DAN-BATOK-KELAPA-i.299495486.54560058546?extraParams=%7B%22display_model_id%22%3A361190345392%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-822wh-mnxhrbv0c83ld8'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+            <!-- PRODUK 3: Troli Barang / Lorri -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztk-mf88gf3hhj4f78@resize_w450_nl.webp" alt="Troli Barang Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>Troli Barang / Troli Lorri / Troli Pertanian Serba Guna</h3>
+                    <div class="price">Rp400.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'Troli Barang / Troli Lorri / Troli Pertanian Serba Guna',
+                    400000,
+                    'Rp400.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-81ztk-mf88gf3hhj4f78@resize_w450_nl.webp',
+                    'Troli angkut serbaguna untuk pertanian dan barang berat. Konstruksi pipa kokoh, tinggi 120 cm, kuat dan tahan lama buatan bengkel GRIDA TEKNIK.',
+                    'https://shopee.co.id/Troli-Barang-Troli-Lorri-Troli-Pertanian-Serba-Guna-i.299495486.27953561986?extraParams=%7B%22display_model_id%22%3A246072998654%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztk-mf88gf3hhj4f78'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+            <!-- PRODUK 4: Bakaran Sate -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81zte-mfb7dtlromq7f0@resize_w450_nl.webp" alt="Bakaran Sate Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>Bakaran Sate/Sosis/Jagung Murah</h3>
+                    <div class="price">Rp20.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'Bakaran Sate/Sosis/Jagung Murah',
+                    20000,
+                    'Rp20.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-81zte-mfb7dtlromq7f0@resize_w450_nl.webp',
+                    'Produk karya GRIDA TEKNIK SMKS PGRI 2 Ngawi. Ukuran 40 cm x 11 cm, bahan besi kuat dan tahan panas, cocok untuk memanggang sate, sosis, maupun jagung.',
+                    'https://shopee.co.id/Bakaran-Sate-Sosis-Jagung-Murah-i.299495486.25482598359?extraParams=%7B%22display_model_id%22%3A241073334231%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81zte-mfb7dtlromq7f0'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+            <!-- PRODUK 5: Rak Pot Besi -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81zte-mfcg7fw3qmmm74@resize_w450_nl.webp" alt="Rak Pot Besi Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>PIN BUCKET PC200~PIN LINK PC200~PIN BUCKET PC 45-BAHAN SCM440.excavator</h3>
+                    <div class="price">Rp1.300.000 - Rp6.000.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'PIN BUCKET PC200~PIN LINK PC200~PIN BUCKET PC 45-BAHAN SCM440.excavator',
+                    85000,
+                    'Rp1.300.000 - Rp6.000.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-81zte-mfcg7fw3qmmm74@resize_w450_nl.webp',
+                    ' Bracket pin bucket berfungsi sebagai penahan dan pengunci pin agar sambungan bucket excavator tetap aman dan kuat.',
+                    'https://shopee.co.id/PIN-BUCKET-PC200~PIN-LINK-PC200~PIN-BUCKET-PC-45-BAHAN-SCM440.excavator-i.299495486.27613912708?extraParams=%7B%22display_model_id%22%3A168466964410%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81zte-mfcg7fw3qmmm74'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+            <!-- PRODUK 6: Produk Tambahan / Cadangan -->
+            <div class="card">
+                <div>
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztm-mfdau0e4jqby98@resize_w450_nl.webp" alt="Produk Lainnya Grida Teknik">
+                    <span class="badge-grida">GRIDA TEKNIK</span>
+                    <h3>TroliTubungGasOksigen6M3</h3>
+                    <div class="price">Rp450.000</div>
+                </div>
+                <button class="btn-detail" onclick="bukaModal(
+                    'TroliTubungGasOksigen6M3',
+                    120000,
+                    'Rp450.000',
+                    'https://down-id.img.susercontent.com/file/id-11134207-81ztm-mfdau0e4jqby98@resize_w450_nl.webp',
+                    'Troli tabung oksigen digunakan sebagai alat bantu untuk membawa, menopang, dan memindahkan tabung oksigen agar lebih aman dan mudah.',
+                    'https://shopee.co.id/TroliTabungGasOksigen6M3BesiKuatRodaKaret-i.299495486.44472718645'
+                )">Lihat Detail & Pesan</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Pop-Up Detail Produk & Form Pemesanan -->
+    <div class="modal-overlay" id="productModal" onclick="tutupModalLuar(event)">
+        <div class="modal-box">
+            <button class="btn-close" onclick="tutupModal()">×</button>
+            <img id="modalImg" src="" alt="Foto Produk">
+            <h2 id="modalTitle">Nama Produk</h2>
+            <div class="price" id="modalPrice">Rp0</div>
+            <p id="modalDesc">Deskripsi produk...</p>
+
+            <!-- Form Pemesanan Langsung -->
+            <div class="order-section">
+                <h4>🛒 Form Pemesanan Langsung (COD / Ambil di Sekolah)</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Pemesan *</label>
+                        <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="form-group" style="max-width: 110px;">
+                        <label>Jumlah *</label>
+                        <input type="number" id="inputJumlah" value="1" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Pengiriman / Keterangan Kelas *</label>
+                    <textarea id="inputAlamat" rows="2" placeholder="Contoh: Jl. Raya Ngawi No. 10 atau Ambil di Bengkel Las"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <div class="action-row">
+                    <button class="btn-wa" onclick="kirimPesananWA()">Pesan via WhatsApp</button>
+                    <a id="modalLink" href="#" target="_blank" class="btn-shopee">Beli di Shopee</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Pop-Up, Pesanan WA & Animasi Background -->
+    <script>
+        // GANTI NOMOR WHATSAPP ADMIN GRIDA TEKNIK DI SINI (Gunakan format 628...)
+        const NOMOR_WA_ADMIN = "6285895408124";
+
+        let produkAktif = {
+            nama: "",
+            hargaSatuan: 0,
+            hargaTeks: ""
+        };
+
+        function bukaModal(judul, hargaAngka, hargaTeks, gambar, deskripsi, linkShopee) {
+            produkAktif = {
+                nama: judul,
+                hargaSatuan: hargaAngka,
+                hargaTeks: hargaTeks
+            };
+
+            document.getElementById('modalTitle').innerText = judul;
+            document.getElementById('modalPrice').innerText = hargaTeks;
+            document.getElementById('modalImg').src = gambar;
+            document.getElementById('modalDesc').innerText = deskripsi;
+            document.getElementById('modalLink').href = linkShopee;
+            document.getElementById('inputJumlah').value = 1;
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function tutupModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        function tutupModalLuar(event) {
+            if (event.target.id === 'productModal') {
+                tutupModal();
+            }
+        }
+
+        // Fungsi Kirim Pesanan ke WhatsApp Admin
+        function kirimPesananWA() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const jumlah = parseInt(document.getElementById('inputJumlah').value) || 1;
+            const alamat = document.getElementById('inputAlamat').value.trim();
+
+            if (!nama || !alamat) {
+                alert("Harap isi Nama Pemesan dan Alamat/Keterangan terlebih dahulu!");
+                return;
+            }
+
+            const totalHarga = (produkAktif.hargaSatuan * jumlah).toLocaleString('id-ID');
+
+            const pesan = `Halo Admin *GRIDA TEKNIK SMKS PGRI 2 Ngawi*, saya ingin memesan produk berikut:%0A%0A` +
+                          `📦 *Produk:* ${produkAktif.nama}%0A` +
+                          `🔢 *Jumlah:* ${jumlah} pcs%0A` +
+                          `💰 *Estimasi Total:* Rp${totalHarga}%0A%0A` +
+                          `👤 *Nama Pemesan:* ${nama}%0A` +
+                          `📍 *Alamat / Ket:* ${alamat}%0A%0A` +
+                          `Mohon info ketersediaan stoknya. Terima kasih!`;
+
+            const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${pesan}`;
+            window.open(urlWA, '_blank');
+        }
+
+        // Animasi Background Geometris Bergerak
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+        let shapes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.radius = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.6)';
+                ctx.fill();
+            }
+        }
+
+        class FloatingShape {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 35 + 20;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.vAngle = (Math.random() - 0.5) * 0.01;
+                this.sides = Math.random() > 0.5 ? 3 : 4;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.angle += this.vAngle;
+                if (this.x < -50) this.x = width + 50;
+                if (this.x > width + 50) this.x = -50;
+                if (this.y < -50) this.y = height + 50;
+                if (this.y > height + 50) this.y = -50;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                for (let i = 0; i < this.sides; i++) {
+                    const theta = (i / this.sides) * Math.PI * 2;
+                    const px = Math.cos(theta) * this.size;
+                    const py = Math.sin(theta) * this.size;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) particles.push(new Particle());
+        for (let i = 0; i < 12; i++) shapes.push(new FloatingShape());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            shapes.forEach(s => {
+                s.update();
+                s.draw();
+            });
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${0.22 - dist / 600})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+
+</body>
+</html>
